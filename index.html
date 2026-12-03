@@ -82,7 +82,14 @@
   dt:first-child{margin-top:0}
   dd{margin:4px 0 0}
 
-  .interests{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .interests{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .card.photo{margin:0;padding:0;overflow:hidden}
+  .card.photo img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+  .card.photo figcaption{padding:16px 18px 18px}
+  .id{display:flex;align-items:center;gap:26px}
+  .id h1{margin-bottom:0}
+  .headshot{width:120px;height:120px;border-radius:50%;object-fit:cover;flex:none;border:1px solid var(--line);background:#fff}
+  .hero .lede{margin-top:24px}
   .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px}
   .card h4{margin:0 0 6px;font-size:15px;font-weight:600}
   .card p{margin:0;font-size:14px;color:var(--muted)}
@@ -102,7 +109,11 @@
   @media (max-width:720px){
     .feature,.grid2{grid-template-columns:1fr}
     .interests{grid-template-columns:1fr}
-    nav a{margin-left:14px}
+    nav a{margin-left:12px;font-size:13px}
+    nav a[href="#about"]{display:none}
+    .mark{white-space:nowrap}
+    .id{gap:16px}
+    .headshot{width:84px;height:84px}
     .hero{padding-top:28px}
   }
 </style>
@@ -121,8 +132,13 @@
   </header>
 
   <div class="hero">
-    <p class="eyebrow">UC San Diego · Class of 2030</p>
-    <h1>Hank Lee</h1>
+    <div class="id">
+      <img class="headshot" src="/img/headshot.webp" width="240" height="240" alt="Portrait of Hank Lee">
+      <div>
+        <p class="eyebrow">UC San Diego · Class of 2030</p>
+        <h1>Hank Lee</h1>
+      </div>
+    </div>
     <p class="lede">Economics &amp; Mathematics student building toward <strong>technology and hardware equity research</strong>. I like turning market data into tools I actually use.</p>
     <div class="links">
       <a class="btn primary" href="/tape/">Open Tape →</a>
@@ -212,9 +228,10 @@
   <section>
     <h2>Outside the markets</h2>
     <div class="interests">
-      <div class="card"><h4>Violin</h4><p>Chamber music, and I play in the UCSD student chamber orchestra.</p></div>
-      <div class="card"><h4>Cycling</h4><p>Member of the UCSD competitive cycling team.</p></div>
-      <div class="card"><h4>Running</h4><p>UCSD running club.</p></div>
+      <figure class="card photo"><img src="/img/violin.webp" width="800" height="600" loading="lazy" alt="Hank playing violin on stage in an orchestra concert">
+        <figcaption><h4>Violin</h4><p>Chamber music, and I play in the UCSD student chamber orchestra.</p></figcaption></figure>
+      <figure class="card photo"><img src="/img/cycling.webp" width="800" height="600" loading="lazy" alt="Hank riding a road bike in a team jersey">
+        <figcaption><h4>Cycling &amp; running</h4><p>Member of the UCSD competitive cycling team and the UCSD running club.</p></figcaption></figure>
     </div>
   </section>
 
