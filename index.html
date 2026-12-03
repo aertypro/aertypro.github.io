@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hank Lee · Economics & Mathematics, UC San Diego</title>
+<meta name="description" content="Hank Lee — Economics and Mathematics at UC San Diego. Interested in technology and hardware equity research. Builder of Tape, a personal market terminal.">
+<style>
+  :root{
+    --bg:#f6f5f1; --surface:#ffffff; --ink:#16181c; --muted:#5d636d; --faint:#8a9099;
+    --line:#e3e1da; --accent:#0f7a5a; --accent-soft:#e3f1eb; --down:#b4382f;
+    --term-bg:#15181d; --term-line:#262b33; --term-ink:#d9dee6; --term-muted:#7f8896;
+    --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+    --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0f1114; --surface:#161a1f; --ink:#e8ebef; --muted:#a2a9b3; --faint:#717986;
+      --line:#262b33; --accent:#3ccf98; --accent-soft:#163128; --down:#ef6b5f;
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration-color:var(--faint);text-underline-offset:3px}
+  a:hover{text-decoration-color:var(--accent)}
+  .wrap{max-width:880px;margin:0 auto;padding:0 24px}
+
+  header.top{display:flex;justify-content:space-between;align-items:center;padding:28px 0}
+  .mark{font:600 14px/1 var(--mono);letter-spacing:.04em}
+  .mark span{color:var(--accent)}
+  nav a{font-size:14px;color:var(--muted);text-decoration:none;margin-left:22px}
+  nav a:hover{color:var(--ink)}
+
+  .hero{padding:56px 0 40px}
+  .eyebrow{font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 18px}
+  h1{font:400 clamp(40px,7vw,64px)/1.05 var(--serif);letter-spacing:-.015em;margin:0 0 22px}
+  .lede{font-size:clamp(18px,2.2vw,21px);line-height:1.5;color:var(--muted);max-width:40ch;margin:0}
+  .lede strong{color:var(--ink);font-weight:500}
+  .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid var(--line);border-radius:999px;
+       font-size:14px;text-decoration:none;background:var(--surface);transition:border-color .15s}
+  .btn:hover{border-color:var(--ink)}
+  .btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+  section{padding:44px 0;border-top:1px solid var(--line)}
+  h2{font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 26px}
+
+  /* Featured project */
+  .feature{display:grid;grid-template-columns:1.05fr 1fr;gap:34px;align-items:center}
+  .feature h3{font:400 34px/1.1 var(--serif);margin:0 0 6px}
+  .feature .sub{font:500 13px/1.4 var(--mono);color:var(--accent);margin:0 0 16px}
+  .feature p{margin:0 0 14px;color:var(--muted)}
+  .feature ul{margin:0 0 22px;padding:0;list-style:none}
+  .feature li{padding:7px 0 7px 18px;position:relative;border-bottom:1px dashed var(--line);font-size:15px}
+  .feature li:last-child{border-bottom:0}
+  .feature li::before{content:"";position:absolute;left:0;top:15px;width:7px;height:7px;border-radius:2px;background:var(--accent)}
+  .stack{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px}
+  .tag{font:500 12px/1 var(--mono);padding:6px 9px;border-radius:6px;background:var(--accent-soft);color:var(--accent)}
+
+  /* Terminal preview (illustrative, not live data) */
+  .term{background:var(--term-bg);border:1px solid var(--term-line);border-radius:12px;overflow:hidden;
+        font:12.5px/1.5 var(--mono);color:var(--term-ink);box-shadow:0 24px 50px -28px rgba(0,0,0,.55)}
+  .term-bar{display:flex;align-items:center;gap:7px;padding:10px 13px;border-bottom:1px solid var(--term-line);color:var(--term-muted)}
+  .dot{width:9px;height:9px;border-radius:50%;background:#3a4049}
+  .term-bar b{margin-left:8px;font-weight:500;color:var(--term-ink)}
+  .term-body{padding:12px 14px 14px}
+  .row{display:grid;grid-template-columns:62px 1fr 64px;gap:10px;padding:5px 0;border-bottom:1px solid var(--term-line);align-items:center}
+  .row:last-of-type{border-bottom:0}
+  .sym{color:#fff;font-weight:600}
+  .spark{height:20px;width:100%}
+  .chg{text-align:right}
+  .up{color:#3ccf98}.dn{color:#ef6b5f}
+  .term-foot{margin-top:10px;color:var(--term-muted);font-size:11px;display:flex;justify-content:space-between}
+
+  /* About / education */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+  .about p{margin:0 0 14px}
+  dl{margin:0}
+  dt{font:500 12px/1.3 var(--mono);color:var(--faint);text-transform:uppercase;letter-spacing:.08em;margin-top:16px}
+  dt:first-child{margin-top:0}
+  dd{margin:4px 0 0}
+
+  .interests{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px}
+  .card h4{margin:0 0 6px;font-size:15px;font-weight:600}
+  .card p{margin:0;font-size:14px;color:var(--muted)}
+
+  .jobs{display:grid;gap:22px}
+  .job{display:grid;grid-template-columns:150px 1fr;gap:20px}
+  .when{font:500 12.5px/1.6 var(--mono);color:var(--faint);padding-top:2px}
+  .job h4{margin:0 0 4px;font-size:16px;font-weight:600}
+  .job p{margin:0;color:var(--muted);font-size:15px}
+  .minor{font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:34px 0 12px}
+  .awards{margin:0;padding-left:18px;color:var(--muted);font-size:15px}
+  .awards li{padding:3px 0}
+  @media (max-width:720px){.job{grid-template-columns:1fr;gap:4px}}
+
+  footer{padding:40px 0 56px;border-top:1px solid var(--line);color:var(--faint);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+  @media (max-width:720px){
+    .feature,.grid2{grid-template-columns:1fr}
+    .interests{grid-template-columns:1fr}
+    nav a{margin-left:14px}
+    .hero{padding-top:28px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="mark">hank lee<span>.</span></div>
+    <nav>
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <p class="eyebrow">UC San Diego · Class of 2030</p>
+    <h1>Hank Lee</h1>
+    <p class="lede">Economics &amp; Mathematics student building toward <strong>technology and hardware equity research</strong>. I like turning market data into tools I actually use.</p>
+    <div class="links">
+      <a class="btn primary" href="/tape/">Open Tape →</a>
+      <a class="btn" href="https://github.com/aertypro">GitHub</a>
+      <a class="btn" href="mailto:aertypro@gmail.com">Email</a>
+      <a class="btn" href="https://www.linkedin.com/in/hung-han-lee-644789295">LinkedIn</a>
+      <a class="btn" href="/resume.pdf">Résumé (PDF)</a>
+    </div>
+  </div>
+
+  <section id="work">
+    <h2>Featured project</h2>
+    <div class="feature">
+      <div>
+        <h3>Tape</h3>
+        <p class="sub">A personal Bloomberg-style terminal for US markets</p>
+        <p>Most of the tools worth having in Google or Yahoo Finance sit behind a paywall, so I built my own. Tape pulls market data into one dark, dense screen built for scanning quickly.</p>
+        <ul>
+          <li>Quotes, charts and fundamentals from Alpha Vantage, with Google Finance quotes as a free second source</li>
+          <li>A built-in <em>Frontier Pipeline Tracker</em> that follows five emerging sectors, from quantum and neuromorphic hardware to small modular reactors, through a five-stage pipeline from discovery to incumbency</li>
+          <li>English and Traditional Chinese interface</li>
+          <li>Runs as a public site; GitHub Actions refreshes the data on a schedule</li>
+        </ul>
+        <div class="stack">
+          <span class="tag">HTML / JS</span><span class="tag">Alpha Vantage API</span><span class="tag">GitHub Actions</span><span class="tag">GitHub Pages</span>
+        </div>
+        <div class="links" style="margin-top:0">
+          <a class="btn primary" href="/tape/">Live site →</a>
+          <a class="btn" href="https://github.com/aertypro/tape">Source code</a>
+        </div>
+      </div>
+
+      <a href="/tape/" class="term" aria-label="Open Tape" style="text-decoration:none;display:block">
+        <div class="term-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><b>TAPE · US MARKETS</b></div>
+        <div class="term-body">
+          <div class="row"><span class="sym">NVDA</span><svg class="spark" viewBox="0 0 100 20" preserveAspectRatio="none"><polyline fill="none" stroke="#3ccf98" stroke-width="1.5" points="0,15 12,13 24,14 36,10 48,11 60,7 72,8 84,5 100,3"/></svg><span class="chg up">▲</span></div>
+          <div class="row"><span class="sym">TSM</span><svg class="spark" viewBox="0 0 100 20" preserveAspectRatio="none"><polyline fill="none" stroke="#3ccf98" stroke-width="1.5" points="0,12 14,13 26,10 38,11 50,9 62,10 74,7 86,8 100,6"/></svg><span class="chg up">▲</span></div>
+          <div class="row"><span class="sym">AAPL</span><svg class="spark" viewBox="0 0 100 20" preserveAspectRatio="none"><polyline fill="none" stroke="#ef6b5f" stroke-width="1.5" points="0,6 12,7 24,6 36,9 48,8 60,11 72,10 84,13 100,14"/></svg><span class="chg dn">▼</span></div>
+          <div class="row"><span class="sym">AMD</span><svg class="spark" viewBox="0 0 100 20" preserveAspectRatio="none"><polyline fill="none" stroke="#3ccf98" stroke-width="1.5" points="0,14 12,15 24,12 36,13 48,10 60,12 72,9 84,10 100,7"/></svg><span class="chg up">▲</span></div>
+          <div class="term-foot"><span>Illustration · open for live data</span><span>↗</span></div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+    <div class="jobs">
+      <div class="job"><div class="when">Oct 2024 – Apr 2025</div><div><h4>Global Virtual Team Coach · X-Culture</h4>
+        <p>Mentored 8 international university students working in global virtual teams on live cross-border business cases. Co-led training webinars and reviewed student proposals on market-entry strategy and financial viability. Rated 100% by peers and students.</p></div></div>
+      <div class="job"><div class="when">Jan 2024 – Oct 2024</div><div><h4>Team Lead · X-Culture</h4>
+        <p>Led a team of 5 on a market-expansion case for the baked-goods company My Better Batch. Took first place in the proposal presentations, then was invited onto the coaching team.</p></div></div>
+      <div class="job"><div class="when">2024 – 2025</div><div><h4>Retail Sales Manager · Sweet Support</h4>
+        <p>Ran the accounting and raw-material purchasing in Excel for a 16-member student initiative that raised over NT$10,000 for the Taiwan Green Ark Holistic Care Association.</p></div></div>
+    </div>
+    <h3 class="minor">Selected awards</h3>
+    <ul class="awards">
+      <li>X-Culture University Track: No. 1 presentation</li>
+      <li>World Economics Cup (regional): individual top 10 score</li>
+      <li>Taipei Tri-school Young Innovator Entrepreneurship Competition: first place</li>
+      <li>US Academic Decathlon (China), Division 1: Group Regionals second prize</li>
+    </ul>
+  </section>
+
+  <section id="about">
+    <h2>About</h2>
+    <div class="grid2">
+      <div class="about">
+        <p>I grew up in Taipei and have lived and studied in Taiwan and mainland China before coming to San Diego.</p>
+        <p>I'm looking for internships in equity research, especially technology and hardware coverage, as well as investment banking and asset management.</p>
+      </div>
+      <dl>
+        <dt>School</dt>
+        <dd>University of California, San Diego<br>Eleanor Roosevelt College</dd>
+        <dt>Majors</dt>
+        <dd>Economics · Mathematics</dd>
+        <dt>Graduating</dt>
+        <dd>June 2030 · GPA 4.0</dd>
+        <dt>Languages</dt>
+        <dd>English (fluent) · Chinese (native)</dd>
+        <dt>Based in</dt>
+        <dd>San Diego · Taipei</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section>
+    <h2>Outside the markets</h2>
+    <div class="interests">
+      <div class="card"><h4>Violin</h4><p>Chamber music, and I play in the UCSD student chamber orchestra.</p></div>
+      <div class="card"><h4>Cycling</h4><p>Member of the UCSD competitive cycling team.</p></div>
+      <div class="card"><h4>Running</h4><p>UCSD running club.</p></div>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <span>Reach me at <a href="mailto:aertypro@gmail.com">aertypro@gmail.com</a> · <a href="https://www.linkedin.com/in/hung-han-lee-644789295">LinkedIn</a> · <a href="https://github.com/aertypro">GitHub</a></span>
+    <span>© 2026 Hank Lee</span>
+  </footer>
+
+</div>
+</body>
+</html>
