@@ -172,7 +172,7 @@
   .rail{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:0;padding:4px 2px 18px;
         margin-right:calc(50% - 50vw);padding-right:max(24px,calc(50vw - 50%));scrollbar-width:thin;scrollbar-color:var(--line) transparent;outline:none}
   .work{flex:0 0 clamp(250px,30vw,300px);scroll-snap-align:start;text-decoration:none;color:inherit;display:block}
-  .cover-art{aspect-ratio:2/3;border-radius:6px;overflow:hidden;position:relative;transition:transform .25s ease,box-shadow .25s ease}
+  .cover-art{aspect-ratio:3/4;background:var(--surface);box-shadow:0 18px 30px -22px rgba(0,0,0,.45);border-radius:6px;overflow:hidden;position:relative;transition:transform .25s ease,box-shadow .25s ease}
   .work:hover .cover-art{transform:translateY(-4px);box-shadow:0 26px 40px -24px rgba(0,0,0,.5)}
   .book{background:linear-gradient(160deg,#5b1f7a 0%,#7a2c8f 42%,#2b8f96 100%);color:#fff;padding:26px 22px;display:flex;flex-direction:column;
         box-shadow:inset 6px 0 0 rgba(0,0,0,.18),0 18px 30px -22px rgba(0,0,0,.45)}
@@ -183,12 +183,14 @@
   .book-cjk{font:700 26px/1.2 "PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;margin-top:14px;letter-spacing:.06em}
   .book-sub{font:400 13px/1.5 "PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;opacity:.85;margin-top:6px}
   .book-author{margin-top:auto;font:600 13px/1 var(--display);letter-spacing:.08em;text-transform:uppercase}
+  .cover-art img{display:block;width:100%;height:100%;object-fit:cover}
+  .work-meta h4 .cjk{font-weight:400;color:var(--muted);font-size:15px;margin-left:4px}
   .work-meta{padding-top:14px}
   .work-type{font:500 11.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
   .work-meta h4{margin:8px 0 4px;font-size:17px;font-weight:600}
   .work-meta p{margin:0 0 10px;font-size:14px;color:var(--muted)}
   .work-link{font-size:14px;font-weight:600;color:var(--accent)}
-  .empty{border:1.5px dashed var(--line);display:grid;place-items:center;text-align:center;color:var(--faint);font:500 12px/1.6 var(--mono);
+  .empty{box-shadow:none;background:transparent;border:1.5px dashed var(--line);display:grid;place-items:center;text-align:center;color:var(--faint);font:500 12px/1.6 var(--mono);
          letter-spacing:.1em;text-transform:uppercase}
 
   footer{padding:40px 0 56px;border-top:1px solid var(--line);color:var(--faint);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
@@ -295,17 +297,11 @@
     </div>
     <div class="rail" tabindex="0" aria-label="Other work, scrolls sideways">
       <a class="work" href="https://www.amazon.com/dp/B0FMY2DHQP" target="_blank" rel="noopener">
-        <div class="cover-art book">
-          <span class="book-kicker">A cycling guide</span>
-          <span class="book-title">Cycling in Huaqiao</span>
-          <span class="book-cjk" lang="zh-Hant">花橋齊奇騎</span>
-          <span class="book-sub" lang="zh-Hant">花橋最齊全的奇趣騎行指南</span>
-          <span class="book-author">Hank Lee</span>
-        </div>
+        <div class="cover-art"><img src="/img/cycling-in-huaqiao.webp" width="600" height="816" loading="lazy" alt="Cover of Cycling in Huaqiao (花桥齐奇骑) by Hank Lee"></div>
         <div class="work-meta">
-          <span class="work-type">Book · Kindle edition</span>
-          <h4>Cycling in Huaqiao</h4>
-          <p>A complete guide to riding in Huaqiao, written and published on Amazon Kindle.</p>
+          <span class="work-type">Book · 2023 · Kindle</span>
+          <h4>Cycling in Huaqiao <span class="cjk" lang="zh-Hans">花桥齐奇骑</span></h4>
+          <p>A cycling guide to 20 sites around Huaqiao, a small town with a long history, with video resources inside. Published on Amazon Kindle.</p>
           <span class="work-link">View on Amazon ↗</span>
         </div>
       </a>
