@@ -162,6 +162,35 @@
   .about .headshot{width:96px;height:96px;margin-bottom:18px}
   section#work{border-top:0;padding-top:72px}
 
+  /* ---------- Other work rail ---------- */
+  .works-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+  .works-head h2{margin:0}
+  .works-nav{display:flex;gap:8px}
+  .works-nav button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);
+                    font-size:15px;cursor:pointer;transition:border-color .15s}
+  .works-nav button:hover{border-color:var(--ink)}
+  .rail{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:0;padding:4px 2px 18px;
+        margin-right:calc(50% - 50vw);padding-right:max(24px,calc(50vw - 50%));scrollbar-width:thin;scrollbar-color:var(--line) transparent;outline:none}
+  .work{flex:0 0 clamp(250px,30vw,300px);scroll-snap-align:start;text-decoration:none;color:inherit;display:block}
+  .cover-art{aspect-ratio:2/3;border-radius:6px;overflow:hidden;position:relative;transition:transform .25s ease,box-shadow .25s ease}
+  .work:hover .cover-art{transform:translateY(-4px);box-shadow:0 26px 40px -24px rgba(0,0,0,.5)}
+  .book{background:linear-gradient(160deg,#5b1f7a 0%,#7a2c8f 42%,#2b8f96 100%);color:#fff;padding:26px 22px;display:flex;flex-direction:column;
+        box-shadow:inset 6px 0 0 rgba(0,0,0,.18),0 18px 30px -22px rgba(0,0,0,.45)}
+  .book::after{content:"";position:absolute;right:-30px;top:44%;width:170px;height:170px;border-radius:50%;border:2px solid rgba(255,255,255,.22);
+               box-shadow:-120px 0 0 -2px transparent}
+  .book-kicker{font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+  .book-title{font:700 32px/1 var(--display);letter-spacing:-.03em;margin-top:18px}
+  .book-cjk{font:700 26px/1.2 "PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;margin-top:14px;letter-spacing:.06em}
+  .book-sub{font:400 13px/1.5 "PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;opacity:.85;margin-top:6px}
+  .book-author{margin-top:auto;font:600 13px/1 var(--display);letter-spacing:.08em;text-transform:uppercase}
+  .work-meta{padding-top:14px}
+  .work-type{font:500 11.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+  .work-meta h4{margin:8px 0 4px;font-size:17px;font-weight:600}
+  .work-meta p{margin:0 0 10px;font-size:14px;color:var(--muted)}
+  .work-link{font-size:14px;font-weight:600;color:var(--accent)}
+  .empty{border:1.5px dashed var(--line);display:grid;place-items:center;text-align:center;color:var(--faint);font:500 12px/1.6 var(--mono);
+         letter-spacing:.1em;text-transform:uppercase}
+
   footer{padding:40px 0 56px;border-top:1px solid var(--line);color:var(--faint);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
   @media (max-width:720px){
@@ -184,7 +213,7 @@
     <div class="cover-links">
       <a href="#work">Work</a>
       <a href="#experience">Experience</a>
-      <a href="#about">About</a>
+      <a href="#works">Other work</a>
       <a class="pill" href="/resume.pdf">Résumé <span>→</span></a>
     </div>
   </nav>
@@ -256,6 +285,36 @@
     </ul>
   </section>
 
+  <section id="works" class="works">
+    <div class="works-head">
+      <h2>Other work</h2>
+      <div class="works-nav">
+        <button type="button" data-dir="-1" aria-label="Scroll left">←</button>
+        <button type="button" data-dir="1" aria-label="Scroll right">→</button>
+      </div>
+    </div>
+    <div class="rail" tabindex="0" aria-label="Other work, scrolls sideways">
+      <a class="work" href="https://www.amazon.com/dp/B0FMY2DHQP" target="_blank" rel="noopener">
+        <div class="cover-art book">
+          <span class="book-kicker">A cycling guide</span>
+          <span class="book-title">Cycling in Huaqiao</span>
+          <span class="book-cjk" lang="zh-Hant">花橋齊奇騎</span>
+          <span class="book-sub" lang="zh-Hant">花橋最齊全的奇趣騎行指南</span>
+          <span class="book-author">Hank Lee</span>
+        </div>
+        <div class="work-meta">
+          <span class="work-type">Book · Kindle edition</span>
+          <h4>Cycling in Huaqiao</h4>
+          <p>A complete guide to riding in Huaqiao, written and published on Amazon Kindle.</p>
+          <span class="work-link">View on Amazon ↗</span>
+        </div>
+      </a>
+      <div class="work soon" aria-hidden="true">
+        <div class="cover-art empty"><span>More work<br>coming soon</span></div>
+      </div>
+    </div>
+  </section>
+
   <section id="about">
     <h2>About</h2>
     <div class="grid2">
@@ -295,5 +354,13 @@
   </footer>
 
 </div>
+<script>
+  document.querySelectorAll('.works-nav button').forEach(function(b){
+    b.addEventListener('click',function(){
+      var r=document.querySelector('.rail'); var card=r.querySelector('.work');
+      r.scrollBy({left:(card?card.offsetWidth+22:300)*Number(b.dataset.dir),behavior:'smooth'});
+    });
+  });
+</script>
 </body>
 </html>
