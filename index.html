@@ -190,6 +190,18 @@
   .work-meta h4{margin:8px 0 4px;font-size:17px;font-weight:600}
   .work-meta p{margin:0 0 10px;font-size:14px;color:var(--muted)}
   .work-link{font-size:14px;font-weight:600;color:var(--accent)}
+  .scan{background:#0c120f;background-image:linear-gradient(rgba(47,191,113,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(47,191,113,.07) 1px,transparent 1px);
+        background-size:22px 22px;display:grid;place-items:center}
+  .shield{width:42%;image-rendering:pixelated;filter:drop-shadow(0 0 18px rgba(47,191,113,.35))}
+  .wip-badge{position:absolute;top:16px;left:16px;font:600 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#0c120f;
+             background:#7CFF9E;padding:6px 9px;border-radius:4px}
+  .scan-line{position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#7CFF9E,transparent);opacity:.7;
+             animation:scan 3.6s ease-in-out infinite alternate}
+  @keyframes scan{from{top:12%}to{top:86%}}
+  .scan-log{position:absolute;left:16px;bottom:16px;display:flex;flex-direction:column;gap:3px;font:500 11.5px/1.3 var(--mono);color:#8fae9d}
+  .scan-log .ok{color:#7CFF9E}
+  .work-link.muted{color:var(--faint);font-weight:500}
+  @media (prefers-reduced-motion:reduce){.scan-line{animation:none;top:50%}}
   .empty{box-shadow:none;background:transparent;border:1.5px dashed var(--line);display:grid;place-items:center;text-align:center;color:var(--faint);font:500 12px/1.6 var(--mono);
          letter-spacing:.1em;text-transform:uppercase}
 
@@ -305,8 +317,23 @@
           <span class="work-link">View on Amazon ↗</span>
         </div>
       </a>
-      <div class="work soon" aria-hidden="true">
-        <div class="cover-art empty"><span>More work<br>coming soon</span></div>
+      <div class="work wip">
+        <div class="cover-art scan">
+          <span class="wip-badge">In progress</span>
+          <svg class="shield" viewBox="0 0 11 13" aria-hidden="true" shape-rendering="crispEdges"><g fill="#2fbf71"><rect x="1" y="0" width="1" height="1"/><rect x="2" y="0" width="1" height="1"/><rect x="3" y="0" width="1" height="1"/><rect x="4" y="0" width="1" height="1"/><rect x="5" y="0" width="1" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="7" y="0" width="1" height="1"/><rect x="8" y="0" width="1" height="1"/><rect x="9" y="0" width="1" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="1" y="1" width="1" height="1"/><rect x="2" y="1" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="5" y="1" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="7" y="1" width="1" height="1"/><rect x="8" y="1" width="1" height="1"/><rect x="9" y="1" width="1" height="1"/><rect x="10" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="7" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="9" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="1" y="3" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="7" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="9" y="3" width="1" height="1"/><rect x="10" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="9" y="4" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="1" y="5" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="7" y="5" width="1" height="1"/><rect x="8" y="5" width="1" height="1"/><rect x="9" y="5" width="1" height="1"/><rect x="10" y="5" width="1" height="1"/><rect x="0" y="6" width="1" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="7" y="6" width="1" height="1"/><rect x="8" y="6" width="1" height="1"/><rect x="9" y="6" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/><rect x="1" y="7" width="1" height="1"/><rect x="2" y="7" width="1" height="1"/><rect x="3" y="7" width="1" height="1"/><rect x="4" y="7" width="1" height="1"/><rect x="5" y="7" width="1" height="1"/><rect x="6" y="7" width="1" height="1"/><rect x="7" y="7" width="1" height="1"/><rect x="8" y="7" width="1" height="1"/><rect x="9" y="7" width="1" height="1"/><rect x="1" y="8" width="1" height="1"/><rect x="2" y="8" width="1" height="1"/><rect x="3" y="8" width="1" height="1"/><rect x="4" y="8" width="1" height="1"/><rect x="5" y="8" width="1" height="1"/><rect x="6" y="8" width="1" height="1"/><rect x="7" y="8" width="1" height="1"/><rect x="8" y="8" width="1" height="1"/><rect x="9" y="8" width="1" height="1"/><rect x="2" y="9" width="1" height="1"/><rect x="3" y="9" width="1" height="1"/><rect x="4" y="9" width="1" height="1"/><rect x="5" y="9" width="1" height="1"/><rect x="6" y="9" width="1" height="1"/><rect x="7" y="9" width="1" height="1"/><rect x="8" y="9" width="1" height="1"/><rect x="3" y="10" width="1" height="1"/><rect x="4" y="10" width="1" height="1"/><rect x="5" y="10" width="1" height="1"/><rect x="6" y="10" width="1" height="1"/><rect x="7" y="10" width="1" height="1"/><rect x="4" y="11" width="1" height="1"/><rect x="5" y="11" width="1" height="1"/><rect x="6" y="11" width="1" height="1"/><rect x="5" y="12" width="1" height="1"/></g><g fill="#0c120f"><rect x="2" y="5" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="4" y="7" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/></g></svg>
+          <div class="scan-line" aria-hidden="true"></div>
+          <div class="scan-log" aria-hidden="true">
+            <span>&gt; scanning mods/</span>
+            <span>&gt; checking class files…</span>
+            <span class="ok">&gt; 0 threats found</span>
+          </div>
+        </div>
+        <div class="work-meta">
+          <span class="work-type">Tool · Coming soon</span>
+          <h4>Minecraft mod scanner</h4>
+          <p>A program that checks Minecraft mods for viruses and other malicious code before you install them.</p>
+          <span class="work-link muted">In development</span>
+        </div>
       </div>
     </div>
   </section>
