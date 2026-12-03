@@ -74,6 +74,22 @@
   .up{color:#3ccf98}.dn{color:#ef6b5f}
   .term-foot{margin-top:10px;color:var(--term-muted);font-size:11px;display:flex;justify-content:space-between}
 
+  .shot{display:block;border-radius:10px;overflow:hidden;border:1px solid var(--term-line);background:var(--term-bg);box-shadow:0 24px 50px -28px rgba(0,0,0,.55);transition:transform .15s}
+  .shot:hover{transform:translateY(-2px)}
+  .shot img{display:block;width:100%;height:auto}
+  .gallery{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:34px}
+  .gallery figure{margin:0}
+  .gallery figcaption{font-size:14px;color:var(--muted);margin-top:10px}
+  .gallery b{font:600 12.5px var(--mono);color:var(--ink)}
+  .feature{display:block}
+  .feature > div > p{max-width:62ch}
+  .feature ul{columns:2;column-gap:32px}
+  .feature li{break-inside:avoid}
+  @media (max-width:720px){.feature ul{columns:1}}
+  .hero-shot{margin-top:30px}
+  .cap{font-size:14px;color:var(--muted);margin:10px 0 0}
+  .cap b{font:600 12.5px var(--mono);color:var(--ink)}
+
   /* About / education */
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:34px}
   .about p{margin:0 0 14px}
@@ -107,7 +123,7 @@
   footer{padding:40px 0 56px;border-top:1px solid var(--line);color:var(--faint);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
   @media (max-width:720px){
-    .feature,.grid2{grid-template-columns:1fr}
+    .feature,.grid2,.gallery{grid-template-columns:1fr}
     .interests{grid-template-columns:1fr}
     nav a{margin-left:12px;font-size:13px}
     nav a[href="#about"]{display:none}
@@ -157,10 +173,10 @@
         <p class="sub">A personal Bloomberg-style terminal for US markets</p>
         <p>Most of the tools worth having in Google or Yahoo Finance sit behind a paywall, so I built my own. Tape pulls market data into one dark, dense screen built for scanning quickly.</p>
         <ul>
-          <li>Quotes, charts and fundamentals from Alpha Vantage, with Google Finance quotes as a free second source</li>
-          <li>A built-in <em>Frontier Pipeline Tracker</em> that follows five emerging sectors, from quantum and neuromorphic hardware to small modular reactors, through a five-stage pipeline from discovery to incumbency</li>
-          <li>English and Traditional Chinese interface</li>
-          <li>Runs as a public site; GitHub Actions refreshes the data on a schedule</li>
+          <li>Command-line navigation across a dozen screens: equities, rates and the Fed, FX, commodities, an economic calendar, news and comps</li>
+          <li>A <em>Frontier</em> pipeline that follows five emerging sectors, from quantum and neuromorphic hardware to small modular reactors, from discovery to incumbency</li>
+          <li>A <em>Taiwan chain</em> screen and a global cargo map of shipping lanes and chokepoints</li>
+          <li>Alpha Vantage and Google Finance data, refreshed each weekday by GitHub Actions; English and Traditional Chinese</li>
         </ul>
         <div class="stack">
           <span class="tag">HTML / JS</span><span class="tag">Alpha Vantage API</span><span class="tag">GitHub Actions</span><span class="tag">GitHub Pages</span>
@@ -171,16 +187,18 @@
         </div>
       </div>
 
-      <a href="/tape/" class="term" aria-label="Open Tape" style="text-decoration:none;display:block">
-        <div class="term-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><b>TAPE · US MARKETS</b></div>
-        <div class="term-body">
-          <div class="row"><span class="sym">NVDA</span><svg class="spark" viewBox="0 0 100 20" preserveAspectRatio="none"><polyline fill="none" stroke="#3ccf98" stroke-width="1.5" points="0,15 12,13 24,14 36,10 48,11 60,7 72,8 84,5 100,3"/></svg><span class="chg up">▲</span></div>
-          <div class="row"><span class="sym">TSM</span><svg class="spark" viewBox="0 0 100 20" preserveAspectRatio="none"><polyline fill="none" stroke="#3ccf98" stroke-width="1.5" points="0,12 14,13 26,10 38,11 50,9 62,10 74,7 86,8 100,6"/></svg><span class="chg up">▲</span></div>
-          <div class="row"><span class="sym">AAPL</span><svg class="spark" viewBox="0 0 100 20" preserveAspectRatio="none"><polyline fill="none" stroke="#ef6b5f" stroke-width="1.5" points="0,6 12,7 24,6 36,9 48,8 60,11 72,10 84,13 100,14"/></svg><span class="chg dn">▼</span></div>
-          <div class="row"><span class="sym">AMD</span><svg class="spark" viewBox="0 0 100 20" preserveAspectRatio="none"><polyline fill="none" stroke="#3ccf98" stroke-width="1.5" points="0,14 12,15 24,12 36,13 48,10 60,12 72,9 84,10 100,7"/></svg><span class="chg up">▲</span></div>
-          <div class="term-foot"><span>Illustration · open for live data</span><span>↗</span></div>
-        </div>
+    </div>
+    <div class="hero-shot">
+      <a href="/img/tape-overview.webp" class="shot main" aria-label="Full-size screenshot of Tape's overview screen">
+        <img src="/img/tape-overview.webp" width="1600" height="910" alt="Tape overview screen: US equity indices, index funds, Treasury curve and a watchlist in a dark terminal layout">
       </a>
+      <p class="cap"><b>TOP</b> · Overview: indices, index funds, the Treasury curve and a watchlist.</p>
+    </div>
+    <div class="gallery">
+      <figure><a href="/img/tape-frontier.webp" class="shot"><img src="/img/tape-frontier.webp" width="1600" height="901" loading="lazy" alt="Tape's Frontier screen: five-sector pipeline with the modular reactors stage map and listed exposure"></a>
+        <figcaption><b>FRONT</b> · Frontier pipeline. Five emerging sectors tracked stage by stage, with the listed companies exposed to each.</figcaption></figure>
+      <figure><a href="/img/tape-cargo-map.webp" class="shot"><img src="/img/tape-cargo-map.webp" width="1600" height="902" loading="lazy" alt="Tape's cargo map: global shipping lanes, chokepoint disruption and container freight rates"></a>
+        <figcaption><b>MAP</b> · Global cargo flows. Shipping lanes, chokepoint traffic against a year earlier, and container freight rates.</figcaption></figure>
     </div>
   </section>
 
