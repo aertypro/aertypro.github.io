@@ -238,7 +238,7 @@
          letter-spacing:.1em;text-transform:uppercase}
 
   /* ---------- Jazz player ---------- */
-  .jazz{position:fixed;right:18px;bottom:18px;z-index:50;display:flex;align-items:center;gap:10px;padding:6px 8px 6px 6px;border-radius:999px;
+  .jazz{position:fixed;right:18px;bottom:18px;z-index:50;display:flex;align-items:center;gap:10px;padding:6px 18px 6px 6px;border-radius:999px;
         background:rgba(14,16,20,.78);color:#e9eef2;border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
         box-shadow:0 14px 30px -16px rgba(0,0,0,.6);font-family:var(--sans)}
   .jazz button{border:0;cursor:pointer;display:grid;place-items:center;color:inherit;background:transparent}
@@ -448,7 +448,7 @@
   <footer id="contact">
     <span>Reach me at <a href="mailto:aertypro@gmail.com">aertypro@gmail.com</a> · <a href="https://www.linkedin.com/in/hung-han-lee-644789295">LinkedIn</a> · <a href="https://github.com/aertypro">GitHub</a></span>
     <span>© 2026 Hank Lee</span>
-    <p class="credits">Music: <a href="https://commons.wikimedia.org/wiki/File:Off_to_Osaka_(ISRC_USUAN1100128).mp3">Off to Osaka</a>, <a href="https://commons.wikimedia.org/wiki/File:George_Street_Shuffle_(ISRC_USUAN1300035).mp3">George Street Shuffle</a>, <a href="https://commons.wikimedia.org/wiki/File:Hot_Swing_(ISRC_USUAN1100202).mp3">Hot Swing</a>, <a href="https://commons.wikimedia.org/wiki/File:Modern_Jazz_Samba_(ISRC_USUAN1100153).mp3">Modern Jazz Samba</a>, <a href="https://commons.wikimedia.org/wiki/File:Apero_Hour_(ISRC_USUAN1700070).mp3">Apero Hour</a>, <a href="https://commons.wikimedia.org/wiki/File:Opportunity_Walks_(ISRC_USUAN1100123).mp3">Opportunity Walks</a>, <a href="https://commons.wikimedia.org/wiki/File:Jazz_Brunch_(ISRC_USUAN1700074).mp3">Jazz Brunch</a>, <a href="https://commons.wikimedia.org/wiki/File:Hep_Cats_(ISRC_USUAN1500022).mp3">Hep Cats</a> by Kevin MacLeod (<a href="https://incompetech.com">incompetech.com</a>), licensed under <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p>
+    <p class="credits">Music: <a href="https://commons.wikimedia.org/wiki/File:Modern_Jazz_Samba_(ISRC_USUAN1100153).mp3">Modern Jazz Samba</a> by Kevin MacLeod (<a href="https://incompetech.com">incompetech.com</a>), licensed under <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p>
   </footer>
 
 </div>
@@ -461,65 +461,20 @@
     <span class="jz-label">Jazz <span class="jz-eq" aria-hidden="true"><i></i><i></i><i></i></span></span>
     <span class="jz-track">Press play</span>
   </div>
-  <button type="button" class="jz-next" aria-label="Next track">
-    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5v9l6-4.5zM11 3.5h1.8v9H11z" fill="currentColor"/></svg>
-  </button>
   <audio preload="none"></audio>
 </div>
 <script>
 (function(){
-  var TRACKS = [
-{
-"t": "Off to Osaka",
-"src": "https://upload.wikimedia.org/wikipedia/commons/0/02/Off_to_Osaka_%28ISRC_USUAN1100128%29.mp3",
-"page": "https://commons.wikimedia.org/wiki/File:Off_to_Osaka_(ISRC_USUAN1100128).mp3"
-},
-{
-"t": "George Street Shuffle",
-"src": "https://upload.wikimedia.org/wikipedia/commons/d/df/George_Street_Shuffle_%28ISRC_USUAN1300035%29.mp3",
-"page": "https://commons.wikimedia.org/wiki/File:George_Street_Shuffle_(ISRC_USUAN1300035).mp3"
-},
-{
-"t": "Hot Swing",
-"src": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Hot_Swing_%28ISRC_USUAN1100202%29.mp3",
-"page": "https://commons.wikimedia.org/wiki/File:Hot_Swing_(ISRC_USUAN1100202).mp3"
-},
-{
-"t": "Modern Jazz Samba",
-"src": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Modern_Jazz_Samba_%28ISRC_USUAN1100153%29.mp3",
-"page": "https://commons.wikimedia.org/wiki/File:Modern_Jazz_Samba_(ISRC_USUAN1100153).mp3"
-},
-{
-"t": "Apero Hour",
-"src": "https://upload.wikimedia.org/wikipedia/commons/9/94/Apero_Hour_%28ISRC_USUAN1700070%29.mp3",
-"page": "https://commons.wikimedia.org/wiki/File:Apero_Hour_(ISRC_USUAN1700070).mp3"
-},
-{
-"t": "Opportunity Walks",
-"src": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Opportunity_Walks_%28ISRC_USUAN1100123%29.mp3",
-"page": "https://commons.wikimedia.org/wiki/File:Opportunity_Walks_(ISRC_USUAN1100123).mp3"
-},
-{
-"t": "Jazz Brunch",
-"src": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Jazz_Brunch_%28ISRC_USUAN1700074%29.mp3",
-"page": "https://commons.wikimedia.org/wiki/File:Jazz_Brunch_(ISRC_USUAN1700074).mp3"
-},
-{
-"t": "Hep Cats",
-"src": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Hep_Cats_%28ISRC_USUAN1500022%29.mp3",
-"page": "https://commons.wikimedia.org/wiki/File:Hep_Cats_(ISRC_USUAN1500022).mp3"
-}
-];
+  var TRACKS = [{"t": "Modern Jazz Samba", "src": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Modern_Jazz_Samba_%28ISRC_USUAN1100153%29.mp3", "page": "https://commons.wikimedia.org/wiki/File:Modern_Jazz_Samba_(ISRC_USUAN1100153).mp3"}];
   var box=document.getElementById('jazz'), a=box.querySelector('audio'), play=box.querySelector('.jz-play'),
-      next=box.querySelector('.jz-next'), name=box.querySelector('.jz-track'), i=0;
-  a.volume=0.45;
+      name=box.querySelector('.jz-track'), i=0;
+  a.volume=0.45; a.loop=true;
   function load(n){ i=(n+TRACKS.length)%TRACKS.length; a.src=TRACKS[i].src; name.textContent=TRACKS[i].t; }
   function setUI(on){ box.classList.toggle('on',on); play.setAttribute('aria-pressed',on); play.setAttribute('aria-label',on?'Pause jazz':'Play jazz'); }
   play.addEventListener('click',function(){
-    if(!a.src) load(Math.floor(Math.random()*TRACKS.length));
+    if(!a.src) load(0);
     if(a.paused){ a.play().catch(function(){}); } else { a.pause(); }
   });
-  next.addEventListener('click',function(){ var was=!a.paused||!a.src; load(i+1); if(was) a.play().catch(function(){}); });
   a.addEventListener('play',function(){setUI(true)}); a.addEventListener('pause',function(){setUI(false)});
   a.addEventListener('ended',function(){ load(i+1); a.play().catch(function(){}); });
   var fails=0;
