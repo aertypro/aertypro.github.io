@@ -131,11 +131,18 @@
   /* ---------- Cover ---------- */
   .cover{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;
          padding:26px clamp(20px,4vw,56px) 84px;color:#e9eef2;background:#0b0d10;overflow:hidden;isolation:isolate}
-  .cover-bg{position:absolute;inset:-4%;z-index:-2;background:url(/img/hero-tape.webp) center/cover no-repeat;
-            animation:drift 28s ease-in-out infinite alternate}
-  .cover::after{content:"";position:absolute;inset:0;z-index:-1;
-            background:linear-gradient(180deg,rgba(8,10,13,.55) 0%,rgba(8,10,13,.15) 38%,rgba(8,10,13,.35) 70%,rgba(8,10,13,.92) 100%)}
-  @keyframes drift{from{transform:scale(1)}to{transform:scale(1.06) translate(-1%,-1%)}}
+  .cover-fluid{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:-2;touch-action:pan-y}
+  .cover.no-fluid{background:radial-gradient(60% 50% at 70% 35%,rgba(140,180,205,.18),transparent 70%),radial-gradient(50% 45% at 25% 70%,rgba(120,160,190,.12),transparent 70%),#0b0d10}
+  .cover::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+            background:linear-gradient(180deg,rgba(8,10,13,.45) 0%,rgba(8,10,13,0) 30%,rgba(8,10,13,0) 62%,rgba(8,10,13,.75) 100%)}
+  .cover-eq{position:absolute;right:clamp(20px,4vw,56px);top:92px;margin:0;text-align:right;display:flex;flex-direction:column;gap:6px;pointer-events:none}
+  .hint-touch{display:none}
+  @media (hover:none){.hint-mouse{display:none}.hint-touch{display:inline}}
+  .cover-eq{text-shadow:0 1px 12px rgba(8,10,13,.9)}
+  .cover-eq .eq{font:400 italic clamp(14px,1.5vw,19px)/1 var(--serif);color:rgba(215,230,239,.8);letter-spacing:.01em}
+  .cover-eq .eq b{font-style:normal;font-weight:700}
+  .cover-eq .eq-note{font:500 10.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:rgba(215,230,239,.5)}
+  @media (max-width:720px){.cover-eq{top:78px;left:20px;right:auto;text-align:left}}
   .cover-nav{display:flex;justify-content:space-between;align-items:center}
   .cover-mark{font:700 15px/1 var(--display);letter-spacing:.02em;text-decoration:none;width:38px;height:38px;border:1.5px solid rgba(233,238,242,.85);
               border-radius:50%;display:grid;place-items:center}
@@ -162,7 +169,7 @@
     .cover-foot .cover-meta{text-align:left}
     .cover-title{padding-bottom:2vh}
   }
-  @media (prefers-reduced-motion:reduce){.cover-bg,.cover h1,.cover-tag{animation:none}}
+  @media (prefers-reduced-motion:reduce){.cover h1,.cover-tag{animation:none}}
   .about .headshot{width:96px;height:96px;margin-bottom:18px}
   section#work{border-top:0;padding-top:72px}
 
@@ -248,7 +255,8 @@
 </head>
 <body>
 <header class="cover">
-  <div class="cover-bg" aria-hidden="true"></div>
+  <canvas class="cover-fluid" aria-hidden="true"></canvas>
+  <p class="cover-eq" aria-label="Navier–Stokes equation, simulated live."><span class="eq">∂<b>u</b>/∂t + (<b>u</b>·∇)<b>u</b> = −∇p/ρ + ν∇²<b>u</b></span><span class="eq-note">Navier–Stokes, simulated live · <span class="hint-mouse">move your cursor</span><span class="hint-touch">touch to stir</span></span></p>
   <nav class="cover-nav">
     <a class="cover-mark" href="/">HL</a>
     <div class="cover-links">
@@ -482,5 +490,6 @@
     });
   });
 </script>
+<script src="js/fluid.js" defer></script>
 </body>
 </html>
