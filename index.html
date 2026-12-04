@@ -168,19 +168,18 @@
 
   /* ---------- Intro band ---------- */
   section.intro-band{background:#0b0d10;color:#e9eef2;padding:0;border-top:1px solid rgba(255,255,255,.06)}
-  .intro-wrap{max-width:1120px;margin:0 auto;padding:0 clamp(20px,4vw,56px);display:grid;grid-template-columns:minmax(260px,400px) 1fr;gap:clamp(28px,5vw,72px)}
-  .intro-me{display:block;width:100%;height:auto;align-self:end;margin-top:56px;
-            -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%,#000 93%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 22%,#000 93%,transparent 100%)}
-  .intro-text{align-self:center;padding:72px 0}
+  .intro-wrap{display:grid;grid-template-columns:minmax(320px,42%) 1fr;min-height:560px}
+  .intro-me{display:block;width:100%;height:100%;object-fit:cover;object-position:68% 30%}
+  .intro-text{align-self:center;padding:72px clamp(24px,5vw,80px)}
   .intro-text p{margin:0;font-size:16.5px;line-height:1.65;max-width:58ch;color:rgba(233,238,242,.86)}
   .intro-text p+p{margin-top:16px}
   .intro-text a{color:#fff;font-weight:600;text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:3px}
   .intro-text .intro-lead{font:600 clamp(24px,2.6vw,34px)/1.2 var(--display);letter-spacing:-.02em;color:#fff;margin-bottom:22px}
   .intro-text .intro-cta{color:rgba(233,238,242,.7);font-size:15px;padding-top:18px;border-top:1px solid rgba(255,255,255,.12);margin-top:26px !important}
   @media (max-width:720px){
-    .intro-wrap{grid-template-columns:1fr;gap:0}
-    .intro-text{padding:56px 0 8px;order:1}
-    .intro-me{order:2;max-width:340px;margin-top:24px}
+    .intro-wrap{grid-template-columns:1fr;min-height:0}
+    .intro-text{padding:56px 20px 40px;order:1}
+    .intro-me{order:2;height:auto;aspect-ratio:4/5;object-position:100% 30%}
     .cover-strip{gap:14px;flex-wrap:wrap}
   }
   @media (max-width:720px){
@@ -302,7 +301,7 @@
 
 <section id="intro" class="intro-band">
   <div class="intro-wrap">
-    <img class="intro-me" src="/img/hank-portrait-v2.webp" width="773" height="720" loading="lazy" alt="Hank Lee in a suit and tie">
+    <img class="intro-me" src="/img/hank-photo.webp" width="1000" height="1092" loading="lazy" alt="Hank Lee in a suit and tie">
     <div class="intro-text">
       <p class="intro-lead">Hi, I’m Hank — an Economics and Mathematics student at UC San Diego, from Taipei.</p>
       <p>I’m working toward technology and hardware equity research, and I like turning market data into tools I actually use: <a href="/tape/">Tape</a>, my own Bloomberg-style terminal, is where I follow US markets and the frontier technologies I track. I’ve coached international student teams on cross-border business cases with X-Culture and ran Sweet Support, a student baking initiative that raised money for charity. Outside the markets, I play violin in the UCSD chamber orchestra and ride with the competitive cycling team.</p>
