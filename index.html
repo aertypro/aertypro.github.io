@@ -183,7 +183,8 @@
     .cover-strip{gap:14px;flex-wrap:wrap}
   }
   @media (max-width:720px){
-    .cover-links a:not(.pill){display:none}
+    .cover-links a:not(.pill):not(.nav-blog):not([href="#intro"]){display:none}
+    .cover-links{gap:18px}
     .cover-eq{position:static;margin:22px 0 0;text-align:left;order:1}
     .cover-title{order:2;margin-top:18px}.cover-strip{order:3}
     .cover{padding-bottom:96px}
@@ -283,7 +284,8 @@
       <a href="#work">Work</a>
       <a href="#experience">Experience</a>
       <a href="#works">Other work</a>
-      <a href="#about">About</a>
+      <a href="#intro">About</a>
+      <a href="/blog/" class="nav-blog">Blog</a>
       <a class="pill" href="/resume.pdf">Résumé <span>→</span></a>
     </div>
   </nav>
