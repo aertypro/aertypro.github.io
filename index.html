@@ -234,6 +234,15 @@
   .scan-log .ok{color:#7CFF9E}
   .work-link.muted{color:var(--faint);font-weight:500}
   @media (prefers-reduced-motion:reduce){.scan-line{animation:none;top:50%}}
+  .radar{background:radial-gradient(120% 80% at 50% 100%,#0e1b24 0%,#0a0f14 60%,#080b0f 100%)}
+  .radar-svg{position:absolute;inset:0;width:100%;height:100%}
+  .radar-sweep{transform-origin:150px 330px;animation:sweep 4.5s linear infinite}
+  @keyframes sweep{0%{transform:rotate(-62deg)}50%{transform:rotate(62deg)}100%{transform:rotate(-62deg)}}
+  .radar-blip{animation:blip 2.2s ease-in-out infinite}
+  @keyframes blip{50%{opacity:.35}}
+  .radar-badge{background:#5ad1ff}
+  .radar-log{color:#7f9fb0}
+  @media (prefers-reduced-motion:reduce){.radar-sweep,.radar-blip{animation:none}}
   .empty{box-shadow:none;background:transparent;border:1.5px dashed var(--line);display:grid;place-items:center;text-align:center;color:var(--faint);font:500 12px/1.6 var(--mono);
          letter-spacing:.1em;text-transform:uppercase}
 
@@ -391,6 +400,39 @@
           <span class="work-link">View on Amazon ↗</span>
         </div>
       </a>
+      <div class="work wip">
+        <div class="cover-art radar">
+          <span class="wip-badge radar-badge">In progress</span>
+          <svg class="radar-svg" viewBox="0 0 300 400" aria-hidden="true">
+            <defs>
+              <linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5ad1ff" stop-opacity="0"/><stop offset="1" stop-color="#5ad1ff" stop-opacity=".45"/></linearGradient>
+            </defs>
+            <g fill="none" stroke="#5ad1ff" stroke-opacity=".22">
+              <path d="M150 330 m-60 0 a60 60 0 0 1 120 0"/><path d="M150 330 m-110 0 a110 110 0 0 1 220 0"/>
+              <path d="M150 330 m-160 0 a160 160 0 0 1 320 0"/><path d="M150 330 m-210 0 a210 210 0 0 1 420 0"/>
+              <path d="M150 330 L40 140 M150 330 L260 140 M150 330 L150 110"/>
+            </g>
+            <g class="radar-sweep"><path d="M150 330 L150 115 A215 215 0 0 1 258 144 Z" fill="url(#sweep)"/></g>
+            <!-- triangulation between three nodes -->
+            <g stroke="#7CFF9E" stroke-opacity=".55" stroke-dasharray="3 4" fill="none">
+              <path d="M58 92 L196 198 M246 70 L196 198 M150 330 L196 198"/>
+            </g>
+            <g fill="#7CFF9E"><rect x="52" y="86" width="12" height="12" rx="2"/><rect x="240" y="64" width="12" height="12" rx="2"/><rect x="144" y="324" width="12" height="12" rx="2"/></g>
+            <circle class="radar-blip" cx="196" cy="198" r="6" fill="#ffb86b"/>
+            <circle cx="196" cy="198" r="16" fill="none" stroke="#ffb86b" stroke-opacity=".6"/>
+          </svg>
+          <div class="scan-log radar-log" aria-hidden="true">
+            <span>&gt; LD2450 · 24 GHz</span>
+            <span>&gt; target 1: x=0.84 m y=2.31 m</span>
+          </div>
+        </div>
+        <div class="work-meta">
+          <span class="work-type">Hardware · In progress</span>
+          <h4>mmWave radar tracker</h4>
+          <p>A 24 GHz mmWave radar (HLK-LD2450) read into Python to track people’s positions in real time. Next: mount sensors on small wall-climbing robots and combine their readings to triangulate a person’s location, even behind walls.</p>
+          <span class="work-link muted">In development</span>
+        </div>
+      </div>
       <div class="work wip">
         <div class="cover-art scan">
           <span class="wip-badge">In progress</span>
