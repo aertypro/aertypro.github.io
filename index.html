@@ -167,12 +167,19 @@
   .cover-foot a{color:#fff;font-weight:600;text-decoration:none;white-space:nowrap}
   .cover-foot .cover-meta{margin-top:12px;font-weight:600;font-size:13px;letter-spacing:.02em;color:rgba(233,238,242,.7)}
   .cover-meta span{margin:0 6px;opacity:.6}
+  .cover-intro p+p{margin-top:10px}
+  .cover-foot .intro-lead{font:600 clamp(17px,1.5vw,20px)/1.35 var(--display);letter-spacing:-.01em;color:#fff}
+  .cover-foot .intro-cta{color:rgba(233,238,242,.75)}
   @media (max-width:720px){
     .cover-links a:not(.pill){display:none}
-    .cover-foot{grid-template-columns:auto 1fr;gap:16px;padding-right:18px}
-    .cover-me{height:150px;margin-top:10px}
-    .cover-intro{padding:16px 0}
-    .cover-foot p{font-size:13.5px}
+    .cover-foot{grid-template-columns:1fr;gap:0;padding:0}
+    .cover-intro{padding:18px 18px 4px}
+    .cover-me{order:2;height:170px;margin:6px 0 0;justify-self:start}
+    .cover-foot p{font-size:14px}
+    .cover-foot .intro-lead{font-size:17px}
+    .cover-eq{position:static;margin:22px 0 0;text-align:left;order:1}
+    .cover-title{order:2;margin-top:18px}.cover-foot{order:3}
+    .cover{padding-bottom:96px}
     .cover-meta span{display:block;height:0;overflow:hidden;margin:0}
     .cover-title{padding-bottom:2vh}
   }
@@ -281,7 +288,9 @@
   <div class="cover-foot">
     <img class="cover-me" src="/img/hank-cutout.webp" width="660" height="640" alt="Hank Lee in a suit and tie">
     <div class="cover-intro">
-      <p>Building toward technology and hardware equity research, and turning market data into tools I actually use. <a href="/tape/">Open Tape →</a></p>
+      <p class="intro-lead">Hi, I’m Hank — an Economics and Mathematics student at UC San Diego, from Taipei.</p>
+      <p>I’m working toward technology and hardware equity research, and I like turning market data into tools I actually use: <a href="/tape/">Tape</a>, my own Bloomberg-style terminal, is where I follow US markets and the frontier technologies I track. I’ve coached international student teams on cross-border business cases with X-Culture and ran Sweet Support, a student baking initiative that raised money for charity. Outside the markets, I play violin in the UCSD chamber orchestra and race with the cycling team.</p>
+      <p class="intro-cta">Looking for summer 2027 internships in equity research. <a href="mailto:aertypro@gmail.com">Get in touch →</a></p>
       <p class="cover-meta">UC San Diego · Class of 2030 <span>·</span> San Diego · Taipei</p>
     </div>
   </div>
