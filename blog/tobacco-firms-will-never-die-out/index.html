@@ -5,33 +5,61 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Why Tobacco Firms Will Never Die Out · Hank Lee</title>
 <meta name="description" content="Cigarettes are fading, but nicotine isn't. How tobacco companies stay one product ahead of the research.">
+<meta property="og:title" content="Why Tobacco Firms Will Never Die Out">
+<meta property="og:description" content="Cigarettes are fading, but nicotine isn't. How tobacco companies stay one product ahead of the research.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/blog/blog.css">
 </head>
-<body>
+<body class="news">
 
-<header class="mast mast-slim">
-  <nav class="mast-nav">
-    <a class="mark" href="/" aria-label="Home">HL</a>
-    <a href="/blog/">← All posts</a>
+<header class="nhead">
+  <div class="nhead-top">
+    <a class="back-link" href="/blog/">← All posts</a>
+    <a class="blocks" href="/" aria-label="Hank Lee, home"><span>H</span><span>L</span></a>
+    <span class="right">Hank Lee</span>
+  </div>
+  <nav class="nnav" aria-label="Site">
+    <a href="/">Home</a><a href="/blog/" aria-current="page">Blog</a><a href="/tape/">Tape</a><a href="/resume.pdf">Résumé</a><a href="mailto:aertypro@gmail.com">Contact</a>
   </nav>
-  <div class="mast-strip"><span>Hank Lee</span><span>Blog</span><span>Opinion</span></div>
 </header>
 
 <main>
-<article class="article">
-  <p class="meta"><time datetime="2026-12-06">6 Dec 2026</time> · Opinion · Markets</p>
-  <h1>Why Tobacco Firms Will Never Die Out</h1>
-  <p class="dek">Cigarettes are fading, but nicotine isn’t, and the industry has learned to stay one product ahead of the research.</p>
+<article class="story">
+  <div class="col">
+    <p class="kicker">Markets · Opinion</p>
+    <h1>Why Tobacco Firms Will Never Die Out</h1>
+    <div class="metarow">
+      <time datetime="2026-12-06">6 December 2026</time>
+      <div class="actions">
+        <button type="button" id="share"><span>Share</span><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="12.5" cy="3.5" r="2" fill="currentColor"/><circle cx="12.5" cy="12.5" r="2" fill="currentColor"/><circle cx="3.5" cy="8" r="2" fill="currentColor"/><path d="M5 7l6-3M5 9l6 3" stroke="currentColor" stroke-width="1.5"/></svg></button>
+      </div>
+    </div>
+    <p class="byline">Hank Lee <span>· Economics &amp; Mathematics, UC San Diego</span></p>
+  </div>
 
-  <p>Today I learned that college fraternities sell vapes to raise money on campus. As a younger member of Gen Z, I would have thought that years of anti-smoking campaigns and educational outreach would have curbed recreational drug use. Apparently not.</p>
+  <figure class="hero">
+    <div class="media">
+      <img src="hero.svg" alt="Illustration: smoke from a cigarette drifts into a vape pen and then a nicotine-pouch tin" width="1600" height="900">
+      <span class="credit">Illustration</span>
+    </div>
+    <figcaption class="col">Cigarettes, then vapes, then pouches: the product changes, the nicotine stays.</figcaption>
+  </figure>
+
+  <div class="col">
+  <p class="lede">Today I learned that college fraternities sell vapes to raise money on campus. As a younger member of Gen Z, I would have thought that years of anti-smoking campaigns and educational outreach would have curbed recreational drug use. Apparently not.</p>
   <p>People use tobacco, or frankly any recreational drug, to cope with stress and to escape a world where the future feels uncertain. Teenagers are especially vulnerable to addiction. So even though smoking in America has been declining for decades, tobacco is not going to simply disappear.</p>
 
   <h2>What’s the current situation?</h2>
   <p>Philip Morris International (PMI), the largest publicly traded tobacco company in the world, reported net revenue of $11.44 billion in the third quarter of 2026, up 5.5% year over year. Notably, smoke-free products (IQOS, ZYN and VEEV) accounted for more than 40% of that revenue. Competitors such as British American Tobacco have followed suit, shifting their focus to oral nicotine pouches. All of them have rebranded themselves as pioneers of a smoke-free future.</p>
   <p>While these products can help smokers switch to less harmful alternatives, they also create health risks for non-smokers. In a 2024 interview published by the Harvard T.H. Chan School of Public Health, researcher Vaughan Rees warned that the nicotine in ZYN is “highly addictive and it may increase cardiovascular disease risk in people not already using nicotine products” (Harvard T.H. Chan, 2024).</p>
+  <figure class="wide chart-card">
+    <h3>Philip Morris shares roughly doubled after the ZYN deal</h3>
+    <p class="sub">PM share price, monthly close, Jan 2016 – Dec 2026 (US$)</p>
+    <div id="pm-chart"></div>
+    <figcaption>Monthly closing prices, not adjusted for dividends; latest close 4 Dec 2026. Hover or tap for values. Source: Alpha Vantage.</figcaption>
+  </figure>
   <p>Their rebranding is questionable, though, because they haven’t stopped selling cigarettes. In fact, PMI’s cigarette revenue grew 6.4% in the third quarter. Three factors explain this.</p>
   <ol>
     <li><strong>Addiction makes demand inelastic.</strong> Because most long-term smokers barely respond to price, PMI can pass tax increases on to consumers and raise prices further on top of them, so revenue grows even as volume falls. Studies typically estimate the price elasticity of demand for cigarettes at between −0.25 and −0.45 (National Cancer Institute, 2016; John, 2008). To put that into perspective, an own-price elasticity of −0.3 to −0.4 means a 10% price increase reduces the quantity sold by only 3–4%.</li>
@@ -77,15 +105,25 @@
   </ul>
 
   <a class="back" href="/blog/">← All posts</a>
+  </div>
 </article>
-
-<div class="wrap">
-  <footer>
-    <span><a href="/">Hank Lee</a> · <a href="mailto:aertypro@gmail.com">aertypro@gmail.com</a></span>
-    <span>© 2026 Hank Lee</span>
-  </footer>
-</div>
 </main>
 
+<footer>
+  <span><a href="/">Hank Lee</a> · <a href="mailto:aertypro@gmail.com">aertypro@gmail.com</a></span>
+  <span>© 2026 Hank Lee</span>
+  <p class="credits">Music: <a href="https://commons.wikimedia.org/wiki/File:Modern_Jazz_Samba_(ISRC_USUAN1100153).mp3">Modern Jazz Samba</a> by Kevin MacLeod (<a href="https://incompetech.com">incompetech.com</a>), licensed under <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p>
+</footer>
+
+<script src="chart.js"></script>
+<script src="/js/jazz.js"></script>
+<script>
+document.getElementById('share').addEventListener('click',function(){
+  var b=this.querySelector('span'), u=location.href;
+  if(navigator.share){navigator.share({title:document.title,url:u}).catch(function(){});return}
+  (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){b.textContent='Link copied'},function(){b.textContent='Copy failed'});
+  setTimeout(function(){b.textContent='Share'},2000);
+});
+</script>
 </body>
 </html>
