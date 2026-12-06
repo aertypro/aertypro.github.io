@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/blog/blog.css">
+<link rel="stylesheet" href="/blog/blog.css?v=3">
 </head>
 <body>
 
@@ -37,26 +37,19 @@
 </header>
 
 <main class="wrap posts">
-  <p class="eyebrow">All posts</p>
-
   <!--
-    To add a post: create /blog/<slug>/index.html from an existing post, then add a list item here:
+    Featured post sits in the dark masthead above. When a second post goes up, move the older
+    post into this list (one <li class="post-item"> each) and point the featured block at the new one:
+    <p class="eyebrow">More posts</p>
     <ul class="post-list">
-      <li class="post-item"><a href="/blog/<slug>/">
-        <time datetime="2026-12-03">3 Dec 2026</time>
-        <div><h2>Post title</h2><p>One-line summary.</p></div>
+      <li class="post-item"><a href="/blog/tobacco-firms-will-never-die-out/">
+        <time datetime="2026-12-06">6 Dec 2026</time>
+        <div><h2>Why Tobacco Firms Will Never Die Out</h2><p>Cigarettes are fading, but nicotine isn’t, and the industry has learned to stay one product ahead of the research.</p></div>
         <span class="tag">Markets</span>
       </a></li>
     </ul>
-    and remove the "empty" block below.
   -->
-  <ul class="post-list">
-    <li class="post-item"><a href="/blog/tobacco-firms-will-never-die-out/">
-      <time datetime="2026-12-06">6 Dec 2026</time>
-      <div><h2>Why Tobacco Firms Will Never Die Out</h2><p>Cigarettes are fading, but nicotine isn’t, and the industry has learned to stay one product ahead of the research.</p></div>
-      <span class="tag">Markets</span>
-    </a></li>
-  </ul>
+  <p class="soon">More posts on markets, policy and the companies behind them are on the way.</p>
 
   <footer>
     <span><a href="/">Hank Lee</a> · <a href="mailto:aertypro@gmail.com">aertypro@gmail.com</a></span>
