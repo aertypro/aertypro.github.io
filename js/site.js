@@ -6,8 +6,8 @@
   show as "opening soon" instead of sending anywhere.
 */
 var SITE = {
-  GOATCOUNTER_CODE: '',
-  BUTTONDOWN_USER: ''
+  GOATCOUNTER_CODE: 'aertypro',
+  BUTTONDOWN_USER: 'aertypro'
 };
 
 (function () {
