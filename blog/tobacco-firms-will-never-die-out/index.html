@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/blog/blog.css?v=3">
+<link rel="stylesheet" href="/blog/blog.css?v=4">
 </head>
 <body class="news">
 
@@ -105,6 +105,21 @@
     <li>Lunell, E., et al. (2020); Azzopardi, D., et al. (2021); National Academies of Sciences, Engineering, and Medicine (2018), <em>Public Health Consequences of E-Cigarettes</em>; Cochrane systematic reviews on e-cigarettes and heated tobacco.</li>
   </ul>
 
+  <section class="newsletter" aria-labelledby="nl-title">
+    <div>
+      <h2 id="nl-title">Get new posts by email</h2>
+      <p>Notes on markets, policy and the companies behind them. A few emails a month at most.</p>
+    </div>
+    <form class="nl-form">
+      <label for="nl-email" class="sr-only">Email address</label>
+      <input id="nl-email" type="email" name="email" placeholder="you@example.com" required autocomplete="email">
+      <input type="hidden" name="embed" value="1">
+      <button type="submit">Subscribe</button>
+    </form>
+    <p class="nl-fine">No spam. Unsubscribe anytime. See the <a href="/privacy/">privacy policy</a>.</p>
+    <p class="nl-status" role="status" aria-live="polite"></p>
+  </section>
+
   <a class="back" href="/blog/">← All posts</a>
   </div>
 </article>
@@ -112,12 +127,13 @@
 
 <footer>
   <span><a href="/">Hank Lee</a> · <a href="mailto:aertypro@gmail.com">aertypro@gmail.com</a></span>
-  <span>© 2026 Hank Lee</span>
+  <span>© 2026 Hank Lee · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></span>
   <p class="credits">Music: <a href="https://commons.wikimedia.org/wiki/File:Modern_Jazz_Samba_(ISRC_USUAN1100153).mp3">Modern Jazz Samba</a> by Kevin MacLeod (<a href="https://incompetech.com">incompetech.com</a>), licensed under <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p>
 </footer>
 
 <script src="chart.js"></script>
 <script src="/js/jazz.js"></script>
+<script src="/js/site.js"></script>
 <script>
 document.getElementById('share').addEventListener('click',function(){
   var b=this.querySelector('span'), u=location.href;
