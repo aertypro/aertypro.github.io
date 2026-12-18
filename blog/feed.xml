@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Hank Lee · Blog</title>
+  <link>https://aertypro.github.io/blog/</link>
+  <atom:link href="https://aertypro.github.io/blog/feed.xml" rel="self" type="application/rss+xml"/>
+  <description>An economics student’s notes on markets, policy and the companies behind them.</description>
+  <language>en</language>
+  <!-- Newest post first. Add one <item> per new post. -->
+  <item>
+    <title>Why Tobacco Firms Will Never Die Out</title>
+    <link>https://aertypro.github.io/blog/tobacco-firms-will-never-die-out/</link>
+    <guid isPermaLink="true">https://aertypro.github.io/blog/tobacco-firms-will-never-die-out/</guid>
+    <pubDate>Sun, 06 Dec 2026 12:00:00 -0800</pubDate>
+    <description>Cigarettes are fading, but nicotine isn’t, and the industry has learned to stay one product ahead of the research.</description>
+  </item>
+</channel>
+</rss>
