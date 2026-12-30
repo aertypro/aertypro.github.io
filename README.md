@@ -3,7 +3,7 @@
 Personal site for Hank Lee — Economics & Mathematics, UC San Diego.
 
 - Live: https://aertypro.github.io
-- Featured project: [Tape](https://aertypro.github.io/tape/) ([source](https://github.com/aertypro/tape))
+- Featured project: [Protostar](https://aertypro.github.io/tape/) ([source](https://github.com/aertypro/tape))
 
 Plain HTML, no build step. Edit `index.html` and push; GitHub Pages republishes automatically.
 
